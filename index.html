@@ -6,308 +6,266 @@
 <title>ארמונות בחול</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@400;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* layout idea: one long scroll = one long journey; each entry repaints the page in its own light (night bus station, jungle ridge, sand and sea) */
-:root{--night:#0d1226;--amber:#ffb454;--jungle:#0f2a22;--leaf:#b6e36b;--sand:#f4e6c4;--sunset:#e4572e;--paper:#f3eee2;
---display:'Karantina','Heebo',sans-serif;--read:'Frank Ruhl Libre','David Libre',serif;--ui:'Heebo',system-ui,sans-serif}
+/* idea: quiet library. Home = three books on a shelf and a map of dots. A book opens into the full text; paragraph cards are an opt-in view. */
+:root{--paper:#f6f0e2;--ink:#1d2433;--sand:#f4e6c4;
+--display:'Karantina','Rubik',sans-serif;--head:'Rubik','Assistant',sans-serif;--read:'Assistant',system-ui,sans-serif;
+--bar-bg:#f6f0e2ee;--bar-fg:#1d2433}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--night);color:var(--paper);font-family:var(--ui);color-scheme:dark;-webkit-text-size-adjust:100%}
-a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.7 var(--read);-webkit-text-size-adjust:100%;overflow-x:hidden}
 h1,h2,p{margin:0}
-.wrap{max-width:42rem;margin-inline:auto;padding-inline:max(24px,5vw)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+button{font:inherit;color:inherit}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #e8a23a;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:max(20px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="is-home">
 
-<!-- NAV -->
 <style>
-.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(14px,3vw);background:rgba(10,14,30,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3eee2}
-.top .brand{font:700 28px/1 var(--display);letter-spacing:.02em;color:inherit;text-decoration:none}
-.stops{display:flex;gap:2px}
-.stops a{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;color:inherit;text-decoration:none;font:600 13px/1 var(--ui);opacity:.68;transition:opacity .2s,background .2s}
-.stops a::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor;flex:none}
-.stops a:hover{opacity:1}
-.stops a.on{opacity:1;background:rgba(255,255,255,.15)}
-.stops a.on::before{background:var(--amber);border-color:var(--amber)}
-#bar{position:absolute;inset:auto 0 0 0;height:3px;background:var(--amber);transform-origin:100% 50%;transform:scaleX(0)}
-@media (max-width:560px){.top .brand{display:none}.stops{width:100%;justify-content:space-between}.stops a{padding:7px 8px;font-size:12px}}
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px max(16px,3vw);background:var(--bar-bg);color:var(--bar-fg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #00000012}
+.bar .brand{font:700 26px/1 var(--display);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.bar .back{display:none;font:600 15px/1 var(--head);text-decoration:none;padding:9px 14px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.is-reader .bar .back{display:inline-block}
+.t-night{--bar-bg:#0d1226ee;--bar-fg:#f3eee2}
+.t-sun{--bar-bg:#ffe5c0ee;--bar-fg:#16313a}
+.t-sea{--bar-bg:#f4e6c4ee;--bar-fg:#2a2620}
 </style>
-<nav class="top" aria-label="תחנות">
-  <a class="brand" href="#top">ארמונות בחול</a>
-  <div class="stops">
-    <a href="#chumphon" data-s="chumphon">Chumphon</a>
-    <a href="#kophangan" data-s="kophangan">Ko Pha Ngan</a>
-    <a href="#krabi" data-s="krabi">Krabi</a>
-  </div>
-  <div id="bar"></div>
-</nav>
+<div class="bar"><a class="brand" href="#library">ארמונות בחול</a><a class="back" href="#library">← לספרייה</a></div>
 
-<!-- HERO -->
+<main id="home">
 <style>
-.hero{position:relative;overflow:hidden;padding:calc(84px + 7vh) 0 0;background:
-radial-gradient(1.5px 1.5px at 12% 22%,#fff9 98%,#0000),radial-gradient(1.5px 1.5px at 78% 14%,#fff8 98%,#0000),radial-gradient(1px 1px at 41% 34%,#fff7 98%,#0000),radial-gradient(1.5px 1.5px at 91% 52%,#fff7 98%,#0000),radial-gradient(1px 1px at 24% 61%,#fff6 98%,#0000),radial-gradient(1px 1px at 63% 70%,#fff6 98%,#0000),var(--night)}
-.hero .kick{font:600 .9rem var(--ui);letter-spacing:.22em;color:var(--amber);margin-bottom:2vh}
-.hero h1{font:700 clamp(6rem,27vw,17rem)/.8 var(--display);letter-spacing:-.005em;text-wrap:balance;margin-bottom:3vh}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero .lede{font:400 clamp(1.1rem,2.4vw,1.4rem)/1.7 var(--read);max-width:30rem;opacity:.9}
-.tix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8vh auto 0;padding-bottom:7vh}
-.tix a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:190px;padding:20px 20px 16px;border:1.5px solid #f3eee255;border-radius:16px;color:inherit;text-decoration:none;background:#ffffff0a;transition:transform .25s,background .25s,border-color .25s}
-.tix a:hover{transform:translateY(-6px) rotate(-.6deg);background:#ffffff16;border-color:var(--amber)}
-.tix a::after{content:"";position:absolute;inset:auto 14px 46px;border-top:1.5px dashed #f3eee244}
-.tix .no{font:600 .75rem var(--ui);letter-spacing:.18em;opacity:.65}
-.tix .pl{font:700 clamp(2.6rem,6vw,3.6rem)/.9 var(--display);direction:ltr;text-align:right}
-.tix .dt{display:flex;justify-content:space-between;font:600 .85rem var(--ui);opacity:.85}
-.road{height:8px;background:repeating-linear-gradient(to left,var(--amber) 0 30px,transparent 30px 60px);background-size:60px 100%;animation:road 1.6s linear infinite;opacity:.85}
-@keyframes road{to{background-position:-60px 0}}
-@media (max-width:760px){.tix{grid-template-columns:1fr}.tix a{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}.tix a::after{display:none}.tix .pl{font-size:2.4rem}}
+.hero{padding:calc(70px + 7vh) 0 2vh}
+.hero .kick{font:700 .85rem var(--head);letter-spacing:.2em;color:#e4572e}
+.hero h1{font:700 clamp(5.4rem,22vw,13rem)/.8 var(--display);margin:2vh 0 3vh}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#e8a23a88 62% 92%,transparent 92%);padding-inline:.04em}
+.hero .lede{font:400 clamp(1.1rem,2.3vw,1.35rem)/1.7 var(--read);max-width:32rem;opacity:.85}
+.sec{padding:8vh 0 2vh}
+.sec h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--head);margin-bottom:6px}
+.sec .sub{opacity:.7;margin-bottom:4vh;max-width:36rem}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.cell{display:flex;justify-content:center;padding:10px 12px 0;border-bottom:16px solid #b98a52;background:linear-gradient(#0000 80%,#00000014);box-shadow:0 8px 0 -2px #8f6a3a}
+.book{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;width:min(100%,235px);min-height:340px;padding:18px 18px 16px;border-radius:6px 14px 14px 6px;color:#fff;text-decoration:none;transition:transform .3s,box-shadow .3s;box-shadow:inset 8px 0 0 #00000030,0 4px 0 #0000001f}
+.book:hover,.book:focus-visible{transform:translateY(-12px);box-shadow:inset 8px 0 0 #00000030,0 22px 28px #00000038}
+.book .art{height:104px;border-radius:8px;overflow:hidden;background:#ffffff1c}
+.book .art svg{display:block;width:100%;height:100%}
+.bk-place{font:700 2.35rem/.85 var(--display);direction:ltr;text-align:right}
+.bk-date{font:700 .78rem var(--head);letter-spacing:.14em;opacity:.85;margin-top:4px}
+.bk-title{font:500 .98rem/1.45 var(--head);text-wrap:balance}
+.bk-meta{font:600 .8rem var(--head);opacity:.8;padding-top:10px;border-top:1.5px dashed #ffffff66}
+.b-sea{background:linear-gradient(160deg,#27a3ad,#1c6f86)}
+.b-sun{background:linear-gradient(160deg,#f2a24f,#d9531e)}
+.b-night{background:linear-gradient(160deg,#27346b,#0d1226)}
+.b-sea .bk-place{color:#ffe9b0}.b-sun .bk-place{color:#fff6d6}.b-night .bk-place{color:#ffcf8a}
+/* map */
+.map{background:#fffaf0;border:1.5px solid #00000018;border-radius:20px;padding:10px;max-width:440px;margin-inline:auto}
+.map svg{display:block;width:100%;height:auto;direction:ltr}
+.map .grid line{stroke:#1d243322;stroke-dasharray:2 5}
+.map .grid text{font:600 10px var(--head);fill:#1d243388}
+.map a{cursor:pointer}
+.map circle.o{fill:#e4572e;stroke:#fffaf0;stroke-width:3;transition:r .2s}
+.map a:hover circle.o,.map a:focus circle.o{r:12}
+.map circle.h{fill:#e4572e;opacity:.18}
+.map text.l{font:700 16px var(--display);fill:#1d2433;letter-spacing:.02em}
+.map text.d{font:600 10px var(--head);fill:#1d2433aa}
+.foot{padding:9vh 0 7vh;text-align:center;font:600 .85rem var(--head);letter-spacing:.2em;opacity:.6}
 </style>
-<header class="hero" id="top">
-  <div class="wrap" style="max-width:62rem">
-    <p class="kick">כתבים מהטיול הגדול</p>
-    <h1>ארמונות<br><em>בחול</em></h1>
-    <p class="lede">שלוש תחנות בתאילנד, מתחנת אוטובוס בלילה, דרך צוק בג׳ונגל ועד חוף עם כוס פלסטיק. גללו למטה והדרך תמשיך לבד.</p>
-    <div class="tix">
-      <a href="#chumphon"><span class="no">תחנה 1</span><span class="pl">Chumphon</span><span class="dt"><span>10 January</span><span class="rt" data-for="chumphon"></span></span></a>
-      <a href="#kophangan"><span class="no">תחנה 2</span><span class="pl">Ko Pha Ngan</span><span class="dt"><span>22 January</span><span class="rt" data-for="kophangan"></span></span></a>
-      <a href="#krabi"><span class="no">תחנה 3</span><span class="pl">Krabi</span><span class="dt"><span>10 February</span><span class="rt" data-for="krabi"></span></span></a>
-    </div>
-  </div>
-  <div class="road" aria-hidden="true"></div>
-</header>
+<header class="hero"><div class="wrap">
+  <p class="kick">כתבים מהטיול הגדול</p>
+  <h1>ארמונות<br><em>בחול</em></h1>
+  <p class="lede">סיפורים נבחרים מתאילנד. בוחרים ספר מהמדף וקוראים.</p>
+</div></header>
+<section class="sec" id="shelf"><div class="wrap"><div class="shelf" id="shelfg"></div></div></section>
+<section class="sec" id="route"><div class="wrap">
+  <h2>כל נקודה היא סיפור, זמן ומקום</h2>
+  <p class="sub">לחצו על נקודה כדי לפתוח את הסיפור.</p>
+  <div class="map" id="map"></div>
+</div></section>
+<footer class="foot">ארמונות בחול · כתבים מהטיול הגדול</footer>
+</main>
 
-<!-- ENTRY 1: CHUMPHON, night -->
 <style>
-.entry{position:relative;overflow:hidden}
-.eh{margin-bottom:7vh}
-.place{font:700 clamp(4.4rem,19vw,12rem)/.82 var(--display);direction:ltr;text-align:right}
-.dline{display:flex;align-items:center;gap:12px;margin:14px 0 22px;font:600 .9rem var(--ui);letter-spacing:.16em}
-.pull{font:700 clamp(1.7rem,5vw,2.9rem)/1.22 var(--read);text-wrap:balance}
-.t p{font:400 clamp(1.14rem,1rem + .5vw,1.32rem)/1.95 var(--read);margin-bottom:1.5em;transition:opacity .5s}
-.js .t p{opacity:.5}
-.js .t p.on{opacity:1}
-#chumphon{background:linear-gradient(#0d1226,#101a3a 55%,#0e1a3d);padding:14vh 0 16vh}
-#chumphon::before,#chumphon::after{content:"";position:absolute;top:22%;width:70vw;height:24vh;border-radius:50%;background:radial-gradient(closest-side,#ffc86e55,#0000);filter:blur(14px);animation:sweep 11s ease-in-out infinite;pointer-events:none}
-#chumphon::after{top:58%;animation-duration:15s;animation-delay:-6s;background:radial-gradient(closest-side,#9fb6ff30,#0000)}
+.reader{position:relative;overflow:clip;min-height:100vh;padding-bottom:9vh;color:var(--fg);background:var(--rbg)}
+.rh,.vt,.flow,#cardsw,.nextb,.road,.endfig{position:relative;z-index:1}
+.decor{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+/* night */
+.stars{position:absolute;inset:0;opacity:.8;animation:tw 6s ease-in-out infinite;background-size:300px 260px;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff9 98%,#0000),radial-gradient(1px 1px at 120px 80px,#fff8 98%,#0000),radial-gradient(1.5px 1.5px at 220px 160px,#fff7 98%,#0000),radial-gradient(1px 1px at 70px 210px,#fff7 98%,#0000),radial-gradient(1px 1px at 260px 40px,#fff6 98%,#0000)}
+@keyframes tw{50%{opacity:.35}}
+.moon{position:absolute;top:84px;left:7%;width:clamp(48px,8vw,88px);filter:drop-shadow(0 0 18px #ffe2ae66)}
+.beam{position:absolute;top:12%;width:70vw;height:22vh;border-radius:50%;background:radial-gradient(closest-side,#ffc86e40,#0000);filter:blur(14px);animation:sweep 18s ease-in-out infinite}
+.beam.b2{top:55%;animation-duration:26s;animation-delay:-9s;background:radial-gradient(closest-side,#9fb6ff24,#0000)}
 @keyframes sweep{0%{transform:translateX(-90vw)}50%{transform:translateX(40vw)}100%{transform:translateX(-90vw)}}
-#chumphon .wrap{position:relative;z-index:1}
-#chumphon .place{color:#ffe2ae}
-#chumphon .dline{color:var(--amber)}
-.pulse{width:11px;height:11px;border-radius:50%;background:#ff5d5d;animation:pulse 1.1s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(.7);box-shadow:0 0 0 0 #ff5d5d88}50%{transform:scale(1.15);box-shadow:0 0 0 10px #ff5d5d00}}
-.clock{display:inline-flex;direction:ltr;align-items:baseline;gap:14px;margin:0 0 4vh;padding:10px 18px;border:1.5px solid #ffe2ae55;border-radius:12px;font:700 clamp(1.9rem,6vw,3rem)/1 var(--display);letter-spacing:.04em}
-.clock s{color:#ffffff77;text-decoration-color:#ff5d5d;text-decoration-thickness:3px}
-.clock b{color:var(--amber);font-weight:700}
-.clock small{font:600 .72rem var(--ui);letter-spacing:.1em;opacity:.7;direction:rtl}
-mark.ping{background:#ffb45433;color:inherit;padding:2px 8px;border-radius:6px;box-shadow:inset 0 -2px 0 var(--amber)}
+.road{height:34px;margin:0 0 4vh;border-bottom:3px dashed #ffb45477;overflow:hidden}
+.road .bus{position:absolute;bottom:5px;left:-110px;width:84px;animation:drive 38s linear infinite}
+@keyframes drive{to{transform:translateX(calc(100vw + 160px))}}
+.mq{position:fixed;z-index:2;pointer-events:none;top:34vh;left:-30px;width:40px;opacity:.92;filter:drop-shadow(0 2px 3px #0006);animation:mq 42s linear infinite}
+@keyframes mq{0%{transform:translate(-30px,0)}8%{transform:translate(12vw,-34px)}16%{transform:translate(24vw,22px)}24%{transform:translate(38vw,-26px)}32%{transform:translate(52vw,16px)}40%{transform:translate(66vw,-32px)}48%{transform:translate(82vw,12px)}56%,100%{transform:translate(115vw,-20px)}}
+.endfig{display:flex;padding-block:2vh 5vh}
+.endfig svg{width:54px;height:auto;opacity:.9}
+.endfig svg.beach{width:100%;opacity:1}
+.endfig .frogscene svg{width:100%;opacity:1;overflow:visible}
+.frogscene{width:min(100%,380px);cursor:pointer}
+.wing{animation:flap .09s linear infinite alternate}
+@keyframes flap{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+.mq2,.mq3,.mq4{transform-box:fill-box;transform-origin:center}
+.mq2{opacity:0}
+.tongue{stroke-dasharray:100;stroke-dashoffset:100}
+.frogscene.go .mq2{animation:mfly 2.3s ease-out forwards}
+.frogscene.go .mq3{animation:hov .3s ease-in-out infinite alternate}
+.frogscene.go .mq4{animation:eaten .9s 2.5s ease-in forwards}
+.frogscene.go .tongue{animation:shoot .9s 2.5s ease-out forwards}
+.frogscene.go .frogb{animation:gulp .5s 3.25s ease-in-out}
+@keyframes mfly{0%{opacity:1;transform:translate(-150px,-34px)}25%{opacity:1;transform:translate(-105px,12px)}50%{opacity:1;transform:translate(-66px,-16px)}75%{opacity:1;transform:translate(-26px,8px)}100%{opacity:1;transform:translate(0,0)}}
+@keyframes hov{from{transform:translate(-2px,-3px)}to{transform:translate(3px,3px)}}
+@keyframes eaten{0%,40%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(100px,4px) scale(.1);opacity:0}}
+@keyframes shoot{0%{stroke-dashoffset:100}35%{stroke-dashoffset:0}45%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes gulp{0%,100%{transform:scale(1)}50%{transform:scale(1.07,.93)}}
+.frogb{transform-box:fill-box;transform-origin:center bottom}
+/* sunrise, sea on both sides */
+.sunhead{position:absolute;inset:0 0 auto 0;height:560px;-webkit-mask-image:linear-gradient(#000 72%,#0000);mask-image:linear-gradient(#000 72%,#0000)}
+.sunhead svg{width:100%;height:100%;display:block}
+.rays{position:absolute;left:50%;top:330px;width:1300px;height:1300px;margin:-650px 0 0 -650px;border-radius:50%;background:repeating-conic-gradient(#fff3c466 0 5deg,#0000 5deg 16deg);animation:spin 160s linear infinite;-webkit-mask-image:radial-gradient(#000 0,#0000 62%);mask-image:radial-gradient(#000 0,#0000 62%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seaS{position:absolute;top:330px;bottom:0;width:clamp(10px,5.5vw,92px);opacity:.78;background:linear-gradient(90deg,#2a9fa9,#86d3d6)}
+.seaS::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff38 0 3px,#0000 3px 30px);animation:drift 7s linear infinite}
+@keyframes drift{to{background-position:0 -60px}}
+.seaS.L{left:0;border-right:4px solid #ffffffbb}
+.seaS.R{right:0;border-left:4px solid #ffffffbb}
+.boat{position:absolute;top:316px;left:-60px;width:34px;animation:sail 110s linear infinite}
+@keyframes sail{to{transform:translateX(calc(100vw + 140px))}}
+.gull{position:absolute;width:26px;fill:none;stroke:#16313a;stroke-width:2;stroke-linecap:round;opacity:.45;animation:glide 46s linear infinite}
+.gull.g2{top:150px;width:18px;animation-duration:62s;animation-delay:-20s}
+@keyframes glide{0%{transform:translate(-40px,0)}50%{transform:translate(55vw,-24px)}100%{transform:translate(110vw,6px)}}
+.beach{width:100%;height:auto;display:block}
+/* sea */
+.kdeco{position:absolute;inset:0 0 auto 0;height:560px;opacity:.5;-webkit-mask-image:linear-gradient(#000 55%,#0000);mask-image:linear-gradient(#000 55%,#0000)}
+.kdeco svg{width:100%;height:100%;display:block}
+.prints{position:absolute;left:max(6px,2vw);top:640px;bottom:360px;width:36px;opacity:.28;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='120'%3E%3Cellipse cx='10' cy='22' rx='6' ry='11' fill='%23a98b4e' transform='rotate(-8 10 22)'/%3E%3Ccircle cx='6' cy='7' r='2' fill='%23a98b4e'/%3E%3Ccircle cx='11' cy='5' r='2' fill='%23a98b4e'/%3E%3Ccircle cx='16' cy='7' r='2' fill='%23a98b4e'/%3E%3Cellipse cx='27' cy='82' rx='6' ry='11' fill='%23a98b4e' transform='rotate(8 27 82)'/%3E%3Ccircle cx='23' cy='67' r='2' fill='%23a98b4e'/%3E%3Ccircle cx='28' cy='65' r='2' fill='%23a98b4e'/%3E%3Ccircle cx='33' cy='67' r='2' fill='%23a98b4e'/%3E%3C/svg%3E") repeat-y}
+.cs{position:absolute;width:54px;opacity:.2;fill:none;stroke:#8a6a2a;stroke-width:2}
+.cs.c1{right:3%;top:52%}
+.cs.c2{left:7%;top:80%;transform:rotate(-14deg)}
+.sunglow{position:absolute;top:-60px;left:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(#fff3c4aa,#0000 70%)}
+.rd-night{--fg:#ece8dc;--rbg:linear-gradient(#0d1226,#101a3a 40%,#0e1a3d);--line:#ffffff26;--acc:#ffb454;--big:#ffe2ae;--card:#ffffff0d;--rbgc:#0d1226}
+.rd-sun{--fg:#16313a;--rbg:linear-gradient(#ffd7a1 0,#ffe9c9 260px,#f7ecd0 640px,#f2e2bb 100%);--line:#16313a26;--acc:#d9531e;--big:#0e5f6b;--card:#ffffffb0;--rbgc:#ffeccf}
+.rd-sea{--fg:#2a2620;--rbg:var(--sand);--line:#00000022;--acc:#e4572e;--big:#e4572e;--card:#fffaf0cc;--rbgc:#f4e6c4}
+.rh{padding:calc(76px + 6vh) 0 4vh}
+.rh .place{font:700 clamp(4.6rem,20vw,11rem)/.82 var(--display);direction:ltr;text-align:right;color:var(--big)}
+.rh .dline{margin:14px 0 18px;font:700 .9rem var(--head);letter-spacing:.16em;color:var(--acc)}
+.rh h1{font:800 clamp(1.7rem,5vw,2.8rem)/1.2 var(--head);text-wrap:balance;max-width:24ch}
+.rh .meta{margin-top:14px;font:600 .95rem var(--head);opacity:.75}
+.col{max-width:62rem;margin-inline:auto;padding-inline:max(22px,4vw)}
+.flow p{max-width:40rem;font:400 clamp(1.2rem,1.05rem + .5vw,1.36rem)/1.95 var(--read);margin-bottom:1.5em}
+mark.ping{background:#ffb45433;color:inherit;padding:2px 8px;border-radius:6px;box-shadow:inset 0 -2px 0 var(--acc)}
+.vt{display:flex;margin:0 auto 4vh}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;background:var(--card)}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:99px;cursor:pointer;font:600 14px var(--head);color:inherit;opacity:.75}
+.seg button:hover{opacity:1}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--rbgc);opacity:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start;margin:0 0 8vh}
+.card{display:flex;flex-direction:column;gap:10px;padding:18px 20px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.card .no{font:800 .8rem var(--head);letter-spacing:.1em;color:var(--acc)}
+.card .tx{font:400 1.12rem/1.8 var(--read);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.card.open{grid-column:1/-1}
+.card.open .tx{display:block;-webkit-line-clamp:unset;font-size:1.25rem;max-width:42rem}
+.card .more{align-self:flex-start;border:0;background:transparent;cursor:pointer;font:700 14px var(--head);color:var(--acc);padding:4px 0}
+.nextb{max-width:62rem;margin:0 auto;padding:6vh max(22px,4vw) 0;border-top:1.5px dashed var(--line)}
+.nextb h2{font:800 1.4rem var(--head);margin-bottom:16px}
+.nextb .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;justify-items:center}
+.nextb .mini .cell{border:0;box-shadow:none;background:none;padding:0;width:100%}
+.nextb .book{min-height:0}
 </style>
-<section class="entry" id="chumphon" data-s="chumphon">
-  <div class="wrap">
-    <div class="eh">
-      <div class="place">Chumphon</div>
-      <div class="dline"><span class="pulse" aria-hidden="true"></span><span>10 JANUARY</span></div>
-      <div class="clock" aria-label="הייתי אמורה להגיע ב-1:00, ראיתי שכבר 2:00"><s>01:00</s><b>02:00</b><small>אמורה להגיע / הגעתי</small></div>
-      <h2 class="pull">אחד הימים המפחידים שחוויתי בטיול עד כה</h2>
-    </div>
-    <div class="t">
-      <p>היום בעיקר רעדו לי הביציות שעוד נשארו בתוכי, פחד מוות אמיתי ופשוט שהתפשט בי כמה וכמה פעמים מכמה וכמה סיבות שונות לאורך היום והלילה.</p>
-      <p>זה היה אחד הימים המפחידים שחוויתי בטיול עד כה ואולי אפילו בחיי.</p>
-      <p>ניסיתי לקחת את היום רגוע כי בלילה הייתה לי הנסיעה לצ׳ומפון, אז נשארתי עם האופנוע לחקור עוד קצת את הואה הין. נסעתי לים וסוף סוף נגעתי במים בפעם הראשונה בטיול, הרגשתי מאושרת ושרתי לעצמי שירים משמחים כמו ״חופים״ של נתן יהונתן, אני תמיד תוהה למה חופים הם לפעמים געגועים לנחל ואיך אפשר להבחין בחוף שנחל עזבו עם לב שבור של חול ואבן. הרכיבה על האופנוע עדיין לא מתיישבת לי, בערב דיברתי קצת עם יוני ואמרתי לו שזה באמת מפחיד אותי, הוא אמר שאני סתם מדמיינת ושהכל טוב, תכלס הייתי צריכה את מנת הגזלייטינג הזאת.</p>
-      <p>כשחזרתי להוסטל בפעם האחרונה הזמנתי לי מונית וביקשתי מהנהג שיוריד אותי בנקודת האיסוף, שהייתה, מתברר, בחנות סובנירים רנדומלית 10 ק״מ מהמרכז. הוא היה בטוח שטעיתי בכתובת אבל זה מה שחברת האוטובוסים לצ׳ומפון שלחו לי.</p>
-      <p>אחרי הרבה זמן שחיכיתי דרוכה, סוף סוף הגיעה אישה תאילנדית וקראה לי. עקבתי אחריה לאוטובוס הנכסף, חיכיתי לו כל כך הרבה, אני תמיד מפחדת שמשהו ישתבש ואאלץ להיתקע במקום, לחזור אחורה בזמן לאדמה שכבר נפרדתי ממנה, לחטוא כמו אשת לוט. כבר ראיתי את הדלתות נפתחות לעברי וידעתי שזהו זה, עוד רגע ואניח את ראשי על החלון, כל כך דמיינתי את הקור של הזכוכית שלא שמתי לב שבעצם נמרחתי על הרצפה, התרסקתי עם כל התיקים שלי בגלל אבן מעצבנת שלא באתי לה טוב בעין. קמתי הכי מהר שיכולתי, ולמזלי לא כאב לי כלום חוץ מקצת ברגל ובעיקר ההשפלה מקולות התמיהה של התאילנדים מסביבי.</p>
-      <p>האוטובוס היה באמת מחלקה ראשונה, אפילו דיילת הייתה (אותה האישה) וכיסאות כל כך נוחים שנפלתי בשינה כמעט ישר, בלי או עם קשר לעובדה שכבר היה מאוחר נורא. התעוררתי בבהלה כשאותה דיילת שלא ידעה מילה באנגלית טפחה לי על היד ואמרה ״you, you, you״, התארגנתי מהר, מעורפלת וראיתי שכבר 2:00 למרות שהייתי אמורה להגיע ב-1:00. כמעט שכחתי את התיק שלי ובמזל ברגע האחרון נזכרתי בו וחזרתי לקחת.</p>
-      <p>אני הייתי היחידה שירדה בנקודה הזו שבקושי אפשר לקרוא לה תחנה, תוך שניות האוטובוס דהר קדימה ואני מצאתי את עצמי לבד עם כל החפצים שלי, מבולבלת וקפואה עד לשד עצמותיי. לא ידעתי אפילו מה הצעד הבא, המוח שלי עוד ישן. פתאום נזכרתי שמכאן אני צריכה לקחת נסיעה של 20 דקות להוסטל, פתחתי את האפליקציה ו… <mark class="ping">לא היו אף מוניות באיזור :)</mark>.</p>
-      <p>אז הנה אני, ניצבת באמצע שום מקום, בחולצת פיג׳מה דקה שהיא הדבר הכי מחמם שמצאתי בתיק ומכנס-חצאית קצר ומנוקד, לא יודעת לאן ללכת ואיפה אעביר את הלילה. היה לי רגע שהחנקתי דמעות אבל אז קלטתי שזה לא יעזור לסיטואציה והאמת היא שהמצב באמת לא כל כך נורא, במקרה הכי גרוע עוד כמה שעות יעלה הבוקר ועד אז אני אנסה להעביר אותן בטוב על הרצפה בתחנה המרכזית שגיליתי שהייתה ממש מאחוריי.</p>
-      <p>למזלי (או שלא?) ראתה אותי אישה תאילנדית עם חיג׳אב ושאלה אם אני צריכה הסעה, היא התקשרה לאיזה גבר שניסה להבין איפה ההוסטל שלי, הם נורא רצו לעזור (כנראה כי הם נורא רצו לעקוץ אותי בכסף). הם ביקשו קצת יותר מהתקציב שלי וידעתי שזה סכום מופרז אז בהחלטה של רגע, וכנראה לא הכי נאורה שיש, התמקחתי איתם, כאילו שהם לא האפשרות היחידה שלי לישון במיטה היום. בסוף ניצחתי וזה עלה לי רק בחשש שהנהג יחטוף אותי, יגנוב לי את הכליה, ובהתחשב באם היה לו יום טוב או לא ישקול להועיל בטובו לזרוק אותי באיזו אמבטיית קרח שתשמור על האיברים שעוד נותרו בי בחיים.</p>
-      <p>האמת היא שזאת הייתה אחת הנסיעות המפחידות שהיו לי, לראשונה לא הייתי בטוחה איך אסיים את הלילה. נסענו ונסענו ואני בדקתי כל מטר שהנהג הזועף, שעד לפני רגע רבתי איתו ועכשיו חיי מוטלים בכפות ידיו החסודות, נוסע למקום הנכון.</p>
-      <p>בסופו של דבר הגענו להוסטל, הבעלים הסיני הסתכל עליי במבט ממורמר, כנראה כי החזקתי אותו ער, ואפילו לא טרח לעזור לי עם התיקים. בשקט דידיתי לכיוונו וטיפסתי במדרגות ההרבה יותר מדי צרות. קיבלתי מצעים נקיים ומפתחות לחדר והתחלתי להעלות בפעימות את כל הציוד, הייתי הרבה יותר מדי רצוצה מכדי לריב עם כל המשקל ועם הגרביטציה שלאחרונה לא מחבבת אותי.</p>
-      <p>כשהגעתי לחדר גיליתי להפתעתי שאני האורחת היחידה בהוסטל, הלכתי להתקלח סוף סוף וחוץ מהמלחמה העקובה מדם שנאלצתי לנהל עם שני יתושי ענק שפלשתי להם לטריטוריה הכל היה ברמת היגיינה ממש סבירה. הצעתי את המיטה הנעימה שקיבלתי והתכרבלתי בשמיכת הפוך, שהרגישה לי כמו, טוב נו, שמיכת פוך שהומלס שהיה אמור לישון ברחוב מקבל בהפתעה מפעילי האיחוד למען זכויות האזרח במדינת עולם שלישי במזרח הרחוק.</p>
-      <p>תחושת ההודיה שהייתה לי לא תסולא בפז, רגע לפני שעצמתי עיניים חשבתי על כמה אני סומכת על עצמי שאסתדר בכל מצב, כי הנה לפני שעה חשבתי שאאלץ לישון על הציוד שלי בתחנה המרכזית ועכשיו אני שוכבת במיטה נקייה בחדר חשוך ושקט, מקולחת, מסורקת ומפוג׳מת וכל היתושים שהיו פה לפניי מרוחים על הקירות, מביטים בי בתאווה, חושבים ״כזאת תעוזה אני אבקש שתהיה לי בגלגול הבא, אולי עוד אוולד צפרדע״.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ENTRY 2: KO PHA NGAN, jungle -->
-<style>
-#kophangan{background:linear-gradient(#0e1a3d 0,#0f2a22 260px,#133524 55%,#17503f 85%,#1f7f84 100%);padding:14vh 0 22vh;color:#e9f3df}
-#kophangan .place{color:var(--leaf)}
-#kophangan .dline{color:#cfe9a8}
-#kophangan .wrap{position:relative;z-index:1}
-.trail{position:absolute;left:max(4px,1.5vw);top:300px;bottom:240px;width:clamp(14px,3vw,40px);pointer-events:none}
-.trail svg{width:100%;height:100%;display:block;overflow:visible}
-.trail path{fill:none;vector-effect:non-scaling-stroke}
-.trail .bg{stroke:#e9f3df33;stroke-width:2;stroke-dasharray:3 7}
-.trail .fg{stroke:var(--leaf);stroke-width:3;stroke-linecap:round}
-.trail i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px #ffb45444,0 0 18px #ffb454;left:50%;top:0}
-.fly{position:absolute;width:5px;height:5px;border-radius:50%;background:#dcff8a;box-shadow:0 0 10px 3px #dcff8a88;animation:fly 9s ease-in-out infinite;pointer-events:none}
-@keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(30px,-50px);opacity:1}}
-#kophangan .t p.on{opacity:1}
-@media (max-width:640px){.trail{left:3px}}
-</style>
-<section class="entry" id="kophangan" data-s="kophangan">
-  <div class="trail" aria-hidden="true">
-    <svg viewBox="0 0 40 1000" preserveAspectRatio="none"><path class="bg" d="M20 0 C38 60 2 110 20 170 S38 290 20 350 S2 470 20 530 S38 650 20 710 S2 830 20 890 L20 1000"/><path class="fg" d="M20 0 C38 60 2 110 20 170 S38 290 20 350 S2 470 20 530 S38 650 20 710 S2 830 20 890 L20 1000"/></svg>
-    <i></i>
-  </div>
-  <div class="wrap">
-    <div class="eh">
-      <div class="place">Ko Pha Ngan</div>
-      <div class="dline"><span>22 JANUARY</span></div>
-      <h2 class="pull">ים משני הצדדים, זרמי אוויר ובעיקר פחד מדהים למות</h2>
-    </div>
-    <div class="t">
-      <p>אחרי שהשתפנתי השתפנות קשה באימון המואי תאי ונשארתי בצד רק לצפות בכל האירופאים הלבנים מזיעים את שארית הנימוס שלהם החוצה אל מול המדריכים התאילנדים שהגוף שלהם כאילו מתוכנן לספורט הזה, סדריק ואני החלטנו ספונטנית לעשות הייק ״קליל״ לנקודת תצפית ומשם לרדת לים. חבל שלפעמים אני זורמת כל כך שכל מה שצריך זה רק שאזיז את הרגליים, ככה מצאתי את עצמי באמצע הג׳ונגל מטפסת על אבן גדולה כשבאופן מוזר מתחתיי השמיים והעננים ואני עם חיקוי של כפכפים שקניתי ב20 ש״ח בשוק סוף השבוע בבנגקוק ומכנסי פיג׳מה קצרים מדי.</p>
-      <p>האמת היא שלמרות ההחשש לא נפצעתי כמעט בכלל חוץ מפעם אחת שירד לי קצת דם בחיכוך עדין עם סלע, דווקא משום מה קיוויתי שיהיה יותר.</p>
-      <p>התצפית הייתה מטורפת, ים משני הצדדים, זרמי אוויר ובעיקר פחד מדהים למות. להרגיש את זה רק הוסיף לחוויה וחבל שאני לא מעשנת כי סיגריה שם נראתה כמו האושר הכי עילאי שאדם שכבר וויתר על חייו יכול לשאוף לתוך הריאות שלו באותו הרגע.</p>
-      <p>אני מרגישה כאן פחדים שבחיים לא ידעתי ודווקא בגלל שאני לא פחדנית גדולה זה מעניין ונחמד לראות איך לאט לאט מתפתח אצלי ערך לחיים, ואני מוצאת את עצמי מעדיפה לא לאבד אותם בדרך נוראית וכואבת כמו ליפול מצלע הר, דבר שבשגרה לא קיים אצלי. גם בדרך להייק עצמו, כשסדריק רכב על האופנוע ודאג להזכיר לי בכוח הטלפתיה שאפילו רישיון לרכב אין לו. היו רגעים שכל כך ראיתי את המוות שהרגשתי במין מדיטציית סוף החיים, שקט כזה שבו את רק מדמיינת איך את סוטה מהמסלול ומתגלגלת לתוך התהום משמאלך עד שהגוף מדמם וחבול כמו קליפת בננה שהתכלתה טרם זמנה, הכי פחדתי שתישבר לי השן בדרך.</p>
-      <p>הים היה שקוף וצלול, טורקיז וכחול ושקט אבל בדיוק כשהגענו התחיל לטפטף. נרדמתי קצת על החוף עד שקרן שמש ליטפה לי את השיער כמו אמא, ומיד קמתי ורצתי למים, לנסות לתפוס את הרגעים שבהם השלווה מתמזגת עם החום והגוף שלי נעים בתוך הגלים.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ENTRY 3: KRABI, sand and sea -->
-<style>
-#krabi{background:var(--sand);color:#2a2620}
-.scene{position:relative;height:clamp(380px,64vw,620px);overflow:hidden;background:#9fd6e6}
-.scene>*{position:absolute;inset-inline:0}
-.scene .sky{top:0;height:42%;background:linear-gradient(#8fd0e4,#f7e8c9)}
-.scene .sun{top:9%;inset-inline:auto;left:14%;width:clamp(60px,12vw,120px);aspect-ratio:1;border-radius:50%;background:#fff3c4;box-shadow:0 0 0 14px #fff3c455,0 0 60px 20px #fff3c4aa}
-.scene .mtn{top:20%;height:40%;width:120%;inset-inline:-10%}
-.scene .sea{top:58%;height:23%;background:linear-gradient(#3ab6bf,#1d8c99)}
-.scene .sea::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#0000 52%,#ffffff55 54% 58%,#0000 60%) 0 0/54px 16px repeat-x,radial-gradient(circle at 50% 0,#0000 52%,#ffffff33 54% 58%,#0000 60%) 27px 22px/54px 16px repeat-x;animation:wave 6s linear infinite}
-@keyframes wave{to{background-position:-54px 0,-27px 22px}}
-.scene .sand{bottom:0;height:19%;background:#f1dba8;border-top:5px solid #fffbea;cursor:pointer}
-.scene .lbl{inset-inline:auto;right:14px;font:600 .72rem var(--ui);letter-spacing:.22em;color:#1f3b44;opacity:.7;pointer-events:none}
-.scene .snow{bottom:3%;inset-inline:auto;right:22%;width:clamp(70px,13vw,112px);pointer-events:none}
-.scene .cnt{bottom:8px;inset-inline:auto;left:14px;font:600 .8rem var(--ui);color:#6b5520;pointer-events:none;background:#fff8e0cc;padding:5px 12px;border-radius:99px}
-.scene .castle{bottom:5%;inset-inline:auto;width:44px;margin-left:-22px;transform-origin:50% 100%;pointer-events:none;animation:rise .5s ease-out}
-.scene .castle.fall{animation:crumble 1.1s ease-in forwards}
-@keyframes rise{from{transform:scaleY(.1)}}
-@keyframes crumble{0%{transform:none;opacity:1}40%{transform:skewX(8deg) scaleY(.9) rotate(3deg)}100%{transform:translateY(8px) scaleY(.06) skewX(30deg);opacity:0}}
-.scene::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(#1f7f84,#1f7f8400);z-index:2;pointer-events:none}
-.kb{padding:9vh 0 16vh;background:var(--sand) radial-gradient(#00000010 1px,#0000 1.5px) 0 0/9px 9px}
-#krabi .place{color:var(--sunset)}
-#krabi .dline{color:#7a5a1e}
-#krabi .pull{font-size:clamp(1.9rem,6vw,3.5rem)}
-#krabi .t p.on{opacity:1}
-.js #krabi .t p{opacity:.66}
-.end{padding:12vh 0 14vh;text-align:center;background:#1d3b45;color:#f3eee2}
-.end p.big{font:700 clamp(5rem,24vw,13rem)/.8 var(--display);color:var(--amber)}
-.end p.sm{margin-top:4vh;font:600 .85rem var(--ui);letter-spacing:.2em;opacity:.7}
-</style>
-<section class="entry" id="krabi" data-s="krabi">
-  <div class="scene" id="scene">
-    <div class="sky"></div>
-    <div class="sun"></div>
-    <svg class="mtn" id="mtn" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 300 L0 170 L130 90 L230 150 L360 50 L500 160 L620 100 L760 170 L880 70 L1020 150 L1200 100 L1200 300Z" fill="#6e9c97"/>
-      <path d="M0 300 L0 220 L170 150 L300 215 L450 140 L610 225 L760 160 L930 230 L1080 170 L1200 215 L1200 300Z" fill="#3f6f6a"/>
-    </svg>
-    <div class="sea"></div>
-    <div class="sand" id="sand"></div>
-    <span class="lbl" style="top:4%">שמיים</span>
-    <span class="lbl" style="top:30%;color:#f3eee2">הרים</span>
-    <span class="lbl" style="top:61%;color:#eafcff">ים</span>
-    <span class="lbl" style="top:86%">חול</span>
-    <svg class="snow" viewBox="0 0 100 130" aria-hidden="true">
-      <g fill="#f8edcf" stroke="#c4a566" stroke-width="2.5">
-        <circle cx="50" cy="100" r="27"/><circle cx="50" cy="64" r="20"/><circle cx="50" cy="35" r="14"/>
-      </g>
-      <g stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"><path d="M31 62 L10 48 M10 48 L6 40 M10 48 L3 50"/><path d="M69 62 L90 50 M90 50 L95 42 M90 50 L97 53"/></g>
-      <circle cx="45" cy="32" r="1.8" fill="#2a2620"/><circle cx="55" cy="32" r="1.8" fill="#2a2620"/>
-      <path d="M50 37 L62 40 L50 42Z" fill="#ef7b2a"/>
-      <circle cx="50" cy="58" r="2" fill="#2a2620"/><circle cx="50" cy="68" r="2" fill="#2a2620"/>
-    </svg>
-    <span class="cnt" id="cnt" aria-live="polite">לחצו על החול · ארמונות שקרסו: 0</span>
-  </div>
-  <div class="kb">
-    <div class="wrap">
-      <div class="eh">
-        <div class="place">Krabi</div>
-        <div class="dline"><span>10 FEBRUARY</span></div>
-        <h2 class="pull">בניתי איש שלג בחול והכרתי איש שלג אמיתי</h2>
-      </div>
-      <div class="t">
-        <p>אחרי כמה ימים שעשיתי הכל יותר מדי, אכלתי יותר מדי, הייתי בטלפון יותר מדי, לא ישנתי יותר מדי ודברים נוספים יותר מדי ולאחר שהגוף שלי הגיב בהתאם, החלטתי להתחיל תקופה קצרה של דיטוקס. בלילה סידרתי את כל מה שאני צריכה ובבוקר קמתי מוקדם התארגנתי מהר ויצאתי לים למקום הקבוע שלי (מאתמול) שם יש פחות אנשים והים כל כך נעים לבריות וגם לי.</p>
-        <p>סוף סוף עשיתי יום כאוות נפשי כמו שתכננתי מלכתחילה את כל הטיול הזה, השעות איבדו ממשמעותן דקה אחרי דקה פרחה ונאספה למאגר ענק שאף אחד לא טרח לספור. שכבתי בשמש וחשבתי על הכל ועל כלום, הסתכלתי על השכבות בנוף, חול-ים-הרים-שמיים וחשבתי כמה אני לא מבינה שום דבר, הפעם לא הבנתי אם חוויות הן רק נקודות רנדומליות בזמן ולא קשורות אחת בשנייה או כמו הנוף שאני רואה עכשיו, שכבות שנבנות אחת על השנייה ולא מסתמכות אבל כן מייצרות יחסי גומלין זו עם זו, לא מצאתי תשובה אבל פתאום הצלחתי לראות הרבה מחשבות ומקרים מזוויות מאוד שונות.</p>
-        <p>השעמום הזה היה אחד מהדברים המופלאים שחוויתי, חשבתי שיהיה לי הרבה יותר קשה אבל מסתבר שהמוח שלי התחנן שאהיה פחות בטלפון ובמקום להקשיב רק השתקתי אותו עם עוד זמן מסך. השעות עברו, השמש צרבה את העור שלי ואני נעתי בין ציפה במים לנחיתה על החול החם והשתמשתי ברצון החופשי שלי כדי להחליט מה עכשיו. פתאום קלטתי שלא פצעתי הגה כל היום ונבהלתי שהקול שלי אבד אז התחלתי לשיר לעצמי את ״להיות לבד״ (בביצוע צביקה פיק לא מירי אלוני).</p>
-        <p>גם בניתי איש שלג מחול וכל כך נהניתי לשחק כמו ילדה, חשבתי על זה שאולי יחשבו שיש לי בעיות אבל כל כך לא איכפת לי, אולי בישראל במצב כזה יכולתי קצת להתבייש אבל הגוף שלי בתאילנד, מה איכפת לי מה חושבים עליי האירופאים הקרירים והפריווילגים שמסביבי?</p>
-        <p>כך המשכתי ובניתי גם כמה ארמונות לא מוצלחים בחול עם כוס הפלסטיק שנשארה לי מהשייק בננה שקניתי ב-4 ש״ח. מסתבר שזה לא קל בכלל וכנראה איבדתי את המיומנות הזאת באיזור גיל 6 כשהפסקתי לשחק בחול, זה העציב אותי.</p>
-        <p>לפתע קלטתי שנשרפתי קצת יותר מדי אז קפצתי לרחוב לחכות שהשמש תיחלש ובינתיים הלכתי לאכול. הזמנתי לי אורז עם אננס ועוף במחיר מופקע (ברצינות) של 10 ש״ח וכשחיכיתי לאוכל בהיתי באוויר, סתם ככה, הסתכלתי על האנשים ברחוב והמשפחה ההודית שלפני, עשיתי פרצופים לילדים בלי שהמבוגרים ראו ותופפתי את פור אליז של בטהובן על השולחן. אחר כך חזרתי לטריטוריה היבשתית שלי ועשיתי עוד שטיפה קצרה בים, צפתי במים וכמובן עשיתי פיפי (אגב זה לא נכון שכשעצובים הולכים לים לכן הים מלוח, זה נכון שכשיש פיפי הולכים לים לכן הים מלוח).</p>
-        <p>כשחזרתי לחול המשכתי לנסות לבנות ארמונות ללא הצלחה משוועת ולפתע ניגש אליי בחור והתחלנו לדבר. קוראים לו מארק, הוא בן 26 מברלין אבל במקור מאוקראינה, היגר לגרמניה בגלל המלחמה. הוא סיפר לי ששני הוריו אלכסנדר וטטיאנה וסבתא שלו ולנטינה נשארו בעיר שליד קייב באיזור שיש בו לחימה פעילה.</p>
-        <p>וכששאלתי אותו על טילים אמר שיכולים להיות בלילה אחד 400 כטב״מים! הוא אמר שזה בכלל לא מפחיד אותו. סיפרתי לו על ישראל ועל החוויה הלא נעימה שלי בתקיפה האיראנית השנייה שתפסה אותי באמצע איילון ואילצה אותי להישכב על הכביש עם ידיים על הראש תוך כדי שאני מייבבת לגיא בטלפון, מאז כל פעם שאני רואה כאן עששית בשמיים אני מתחילה להילחץ שזאת רקטה וכמה פעמים ביום אני מזכירה לעצמי שזו לא אזעקה אלא אופנוע שמאיץ.</p>
-        <p>מארק ואני המשכנו לדבר על הרבה דברים והיינו רעבים אז קפצנו למרקט, צפינו במופע אש וצחקנו, זה היה נחמד למצוא מישהו בוייב טוב שיודע אנגלית סוף סוף. לפתע נזכרתי שאין לי איפה לישון מחר אז בדקתי מהר אם יש מקום בהוסטל ולא היה. מי יודע מה אעשה בבוקר, אולי אעבור לפוקט, אעדכן.</p>
-      </div>
-    </div>
-  </div>
-  <div class="end">
-    <p class="big">אעדכן.</p>
-    <p class="sm">ארמונות בחול · כתבים מהטיול הגדול</p>
-  </div>
-</section>
+<main id="reader" hidden></main>
 
 <script>
+const STORIES=[{"id": "krabi", "place": "Krabi", "date": "10 February", "title": "בניתי איש שלג בחול והכרתי איש שלג אמיתי", "theme": "sea", "paras": [{"h": "אחרי כמה ימים שעשיתי הכל יותר מדי, אכלתי יותר מדי, הייתי בטלפון יותר מדי, לא ישנתי יותר מדי ודברים נוספים יותר מדי ולאחר שהגוף שלי הגיב בהתאם, החלטתי להתחיל תקופה קצרה של דיטוקס. בלילה סידרתי את כל מה שאני צריכה ובבוקר קמתי מוקדם התארגנתי מהר ויצאתי לים למקום הקבוע שלי (מאתמול) שם יש פחות אנשים והים כל כך נעים לבריות וגם לי.", "tags": ["מחשבות", "ים"]}, {"h": "סוף סוף עשיתי יום כאוות נפשי כמו שתכננתי מלכתחילה את כל הטיול הזה, השעות איבדו ממשמעותן דקה אחרי דקה פרחה ונאספה למאגר ענק שאף אחד לא טרח לספור. שכבתי בשמש וחשבתי על הכל ועל כלום, הסתכלתי על השכבות בנוף, חול-ים-הרים-שמיים וחשבתי כמה אני לא מבינה שום דבר, הפעם לא הבנתי אם חוויות הן רק נקודות רנדומליות בזמן ולא קשורות אחת בשנייה או כמו הנוף שאני רואה עכשיו, שכבות שנבנות אחת על השנייה ולא מסתמכות אבל כן מייצרות יחסי גומלין זו עם זו, לא מצאתי תשובה אבל פתאום הצלחתי לראות הרבה מחשבות ומקרים מזוויות מאוד שונות.", "tags": ["מחשבות", "ים"]}, {"h": "השעמום הזה היה אחד מהדברים המופלאים שחוויתי, חשבתי שיהיה לי הרבה יותר קשה אבל מסתבר שהמוח שלי התחנן שאהיה פחות בטלפון ובמקום להקשיב רק השתקתי אותו עם עוד זמן מסך. השעות עברו, השמש צרבה את העור שלי ואני נעתי בין ציפה במים לנחיתה על החול החם והשתמשתי ברצון החופשי שלי כדי להחליט מה עכשיו. פתאום קלטתי שלא פצעתי הגה כל היום ונבהלתי שהקול שלי אבד אז התחלתי לשיר לעצמי את ״להיות לבד״ (בביצוע צביקה פיק לא מירי אלוני).", "tags": ["מחשבות", "מוזיקה"]}, {"h": "גם בניתי איש שלג מחול וכל כך נהניתי לשחק כמו ילדה, חשבתי על זה שאולי יחשבו שיש לי בעיות אבל כל כך לא איכפת לי, אולי בישראל במצב כזה יכולתי קצת להתבייש אבל הגוף שלי בתאילנד, מה איכפת לי מה חושבים עליי האירופאים הקרירים והפריווילגים שמסביבי?", "tags": ["הומור", "מחשבות"]}, {"h": "כך המשכתי ובניתי גם כמה ארמונות לא מוצלחים בחול עם כוס הפלסטיק שנשארה לי מהשייק בננה שקניתי ב-4 ש״ח. מסתבר שזה לא קל בכלל וכנראה איבדתי את המיומנות הזאת באיזור גיל 6 כשהפסקתי לשחק בחול, זה העציב אותי.", "tags": ["הומור", "ים"]}, {"h": "לפתע קלטתי שנשרפתי קצת יותר מדי אז קפצתי לרחוב לחכות שהשמש תיחלש ובינתיים הלכתי לאכול. הזמנתי לי אורז עם אננס ועוף במחיר מופקע (ברצינות) של 10 ש״ח וכשחיכיתי לאוכל בהיתי באוויר, סתם ככה, הסתכלתי על האנשים ברחוב והמשפחה ההודית שלפני, עשיתי פרצופים לילדים בלי שהמבוגרים ראו ותופפתי את פור אליז של בטהובן על השולחן. אחר כך חזרתי לטריטוריה היבשתית שלי ועשיתי עוד שטיפה קצרה בים, צפתי במים וכמובן עשיתי פיפי (אגב זה לא נכון שכשעצובים הולכים לים לכן הים מלוח, זה נכון שכשיש פיפי הולכים לים לכן הים מלוח).", "tags": ["אוכל", "ים", "הומור", "מוזיקה"]}, {"h": "כשחזרתי לחול המשכתי לנסות לבנות ארמונות ללא הצלחה משוועת ולפתע ניגש אליי בחור והתחלנו לדבר. קוראים לו מארק, הוא בן 26 מברלין אבל במקור מאוקראינה, היגר לגרמניה בגלל המלחמה. הוא סיפר לי ששני הוריו אלכסנדר וטטיאנה וסבתא שלו ולנטינה נשארו בעיר שליד קייב באיזור שיש בו לחימה פעילה.", "tags": ["אנשים"]}, {"h": "וכששאלתי אותו על טילים אמר שיכולים להיות בלילה אחד 400 כטב״מים! הוא אמר שזה בכלל לא מפחיד אותו. סיפרתי לו על ישראל ועל החוויה הלא נעימה שלי בתקיפה האיראנית השנייה שתפסה אותי באמצע איילון ואילצה אותי להישכב על הכביש עם ידיים על הראש תוך כדי שאני מייבבת לגיא בטלפון, מאז כל פעם שאני רואה כאן עששית בשמיים אני מתחילה להילחץ שזאת רקטה וכמה פעמים ביום אני מזכירה לעצמי שזו לא אזעקה אלא אופנוע שמאיץ.", "tags": ["אנשים", "פחד"]}, {"h": "מארק ואני המשכנו לדבר על הרבה דברים והיינו רעבים אז קפצנו למרקט, צפינו במופע אש וצחקנו, זה היה נחמד למצוא מישהו בוייב טוב שיודע אנגלית סוף סוף. לפתע נזכרתי שאין לי איפה לישון מחר אז בדקתי מהר אם יש מקום בהוסטל ולא היה. מי יודע מה אעשה בבוקר, אולי אעבור לפוקט, אעדכן.", "tags": ["אנשים"]}]}, {"id": "kophangan", "place": "Ko Pha Ngan", "date": "22 January", "title": "ים משני הצדדים, זרמי אוויר ובעיקר פחד מדהים למות", "theme": "sun", "paras": [{"h": "אחרי שהשתפנתי השתפנות קשה באימון המואי תאי ונשארתי בצד רק לצפות בכל האירופאים הלבנים מזיעים את שארית הנימוס שלהם החוצה אל מול המדריכים התאילנדים שהגוף שלהם כאילו מתוכנן לספורט הזה, סדריק ואני החלטנו ספונטנית לעשות הייק ״קליל״ לנקודת תצפית ומשם לרדת לים. חבל שלפעמים אני זורמת כל כך שכל מה שצריך זה רק שאזיז את הרגליים, ככה מצאתי את עצמי באמצע הג׳ונגל מטפסת על אבן גדולה כשבאופן מוזר מתחתיי השמיים והעננים ואני עם חיקוי של כפכפים שקניתי ב20 ש״ח בשוק סוף השבוע בבנגקוק ומכנסי פיג׳מה קצרים מדי.", "tags": ["הומור", "אנשים"]}, {"h": "האמת היא שלמרות ההחשש לא נפצעתי כמעט בכלל חוץ מפעם אחת שירד לי קצת דם בחיכוך עדין עם סלע, דווקא משום מה קיוויתי שיהיה יותר.", "tags": ["הומור"]}, {"h": "התצפית הייתה מטורפת, ים משני הצדדים, זרמי אוויר ובעיקר פחד מדהים למות. להרגיש את זה רק הוסיף לחוויה וחבל שאני לא מעשנת כי סיגריה שם נראתה כמו האושר הכי עילאי שאדם שכבר וויתר על חייו יכול לשאוף לתוך הריאות שלו באותו הרגע.", "tags": ["פחד", "מחשבות"]}, {"h": "אני מרגישה כאן פחדים שבחיים לא ידעתי ודווקא בגלל שאני לא פחדנית גדולה זה מעניין ונחמד לראות איך לאט לאט מתפתח אצלי ערך לחיים, ואני מוצאת את עצמי מעדיפה לא לאבד אותם בדרך נוראית וכואבת כמו ליפול מצלע הר, דבר שבשגרה לא קיים אצלי. גם בדרך להייק עצמו, כשסדריק רכב על האופנוע ודאג להזכיר לי בכוח הטלפתיה שאפילו רישיון לרכב אין לו. היו רגעים שכל כך ראיתי את המוות שהרגשתי במין מדיטציית סוף החיים, שקט כזה שבו את רק מדמיינת איך את סוטה מהמסלול ומתגלגלת לתוך התהום משמאלך עד שהגוף מדמם וחבול כמו קליפת בננה שהתכלתה טרם זמנה, הכי פחדתי שתישבר לי השן בדרך.", "tags": ["פחד", "מחשבות", "דרכים"]}, {"h": "הים היה שקוף וצלול, טורקיז וכחול ושקט אבל בדיוק כשהגענו התחיל לטפטף. נרדמתי קצת על החוף עד שקרן שמש ליטפה לי את השיער כמו אמא, ומיד קמתי ורצתי למים, לנסות לתפוס את הרגעים שבהם השלווה מתמזגת עם החום והגוף שלי נעים בתוך הגלים.", "tags": ["ים", "מחשבות"]}, {"h": "הסתכלתי על המשפחות שבחוף, תהיתי אם כל מי שמרכיב אותן מאושר ואם לא אז למה, דמיינתי את עצמי אמא ואיך ארוץ אחרי הפעוטה שלי לכיוון המים, אם אהיה לחוצה או שלווה. הסתכלתי על האבות וניסיתי להבין אם הם באמת אוהבים את החיים האלה שלהם עכשיו, בעיקר שמחתי שאני אני, בלי ילדים ובלי בעלים, בלי עודפי שומן מההריון ובלי לב מפוצץ באושר ודאגה ליצור קטן בלי שום אינסטינקט בסיסי של יכולת לשרוד בלעדיי.", "tags": ["אנשים", "מחשבות", "ים"]}]}, {"id": "chumphon", "place": "Chumphon", "date": "10 January", "title": "אחד הימים המפחידים שחוויתי בטיול עד כה", "theme": "night", "paras": [{"h": "היום בעיקר רעדו לי הביציות שעוד נשארו בתוכי, פחד מוות אמיתי ופשוט שהתפשט בי כמה וכמה פעמים מכמה וכמה סיבות שונות לאורך היום והלילה.", "tags": ["פחד"]}, {"h": "זה היה אחד הימים המפחידים שחוויתי בטיול עד כה ואולי אפילו בחיי.", "tags": ["פחד"]}, {"h": "ניסיתי לקחת את היום רגוע כי בלילה הייתה לי הנסיעה לצ׳ומפון, אז נשארתי עם האופנוע לחקור עוד קצת את הואה הין. נסעתי לים וסוף סוף נגעתי במים בפעם הראשונה בטיול, הרגשתי מאושרת ושרתי לעצמי שירים משמחים כמו ״חופים״ של נתן יהונתן, אני תמיד תוהה למה חופים הם לפעמים געגועים לנחל ואיך אפשר להבחין בחוף שנחל עזבו עם לב שבור של חול ואבן. הרכיבה על האופנוע עדיין לא מתיישבת לי, בערב דיברתי קצת עם יוני ואמרתי לו שזה באמת מפחיד אותי, הוא אמר שאני סתם מדמיינת ושהכל טוב, תכלס הייתי צריכה את מנת הגזלייטינג הזאת.", "tags": ["ים", "מוזיקה", "אנשים"]}, {"h": "כשחזרתי להוסטל בפעם האחרונה הזמנתי לי מונית וביקשתי מהנהג שיוריד אותי בנקודת האיסוף, שהייתה, מתברר, בחנות סובנירים רנדומלית 10 ק״מ מהמרכז. הוא היה בטוח שטעיתי בכתובת אבל זה מה שחברת האוטובוסים לצ׳ומפון שלחו לי.", "tags": ["דרכים"]}, {"h": "אחרי הרבה זמן שחיכיתי דרוכה, סוף סוף הגיעה אישה תאילנדית וקראה לי. עקבתי אחריה לאוטובוס הנכסף, חיכיתי לו כל כך הרבה, אני תמיד מפחדת שמשהו ישתבש ואאלץ להיתקע במקום, לחזור אחורה בזמן לאדמה שכבר נפרדתי ממנה, לחטוא כמו אשת לוט. כבר ראיתי את הדלתות נפתחות לעברי וידעתי שזהו זה, עוד רגע ואניח את ראשי על החלון, כל כך דמיינתי את הקור של הזכוכית שלא שמתי לב שבעצם נמרחתי על הרצפה, התרסקתי עם כל התיקים שלי בגלל אבן מעצבנת שלא באתי לה טוב בעין. קמתי הכי מהר שיכולתי, ולמזלי לא כאב לי כלום חוץ מקצת ברגל ובעיקר ההשפלה מקולות התמיהה של התאילנדים מסביבי.", "tags": ["דרכים", "הומור"]}, {"h": "האוטובוס היה באמת מחלקה ראשונה, אפילו דיילת הייתה (אותה האישה) וכיסאות כל כך נוחים שנפלתי בשינה כמעט ישר, בלי או עם קשר לעובדה שכבר היה מאוחר נורא. התעוררתי בבהלה כשאותה דיילת שלא ידעה מילה באנגלית טפחה לי על היד ואמרה ״you, you, you״, התארגנתי מהר, מעורפלת וראיתי שכבר 2:00 למרות שהייתי אמורה להגיע ב-1:00. כמעט שכחתי את התיק שלי ובמזל ברגע האחרון נזכרתי בו וחזרתי לקחת.", "tags": ["דרכים"]}, {"h": "אני הייתי היחידה שירדה בנקודה הזו שבקושי אפשר לקרוא לה תחנה, תוך שניות האוטובוס דהר קדימה ואני מצאתי את עצמי לבד עם כל החפצים שלי, מבולבלת וקפואה עד לשד עצמותיי. לא ידעתי אפילו מה הצעד הבא, המוח שלי עוד ישן. פתאום נזכרתי שמכאן אני צריכה לקחת נסיעה של 20 דקות להוסטל, פתחתי את האפליקציה ו… <mark class=\"ping\">לא היו אף מוניות באיזור :)</mark>.", "tags": ["פחד", "דרכים"]}, {"h": "אז הנה אני, ניצבת באמצע שום מקום, בחולצת פיג׳מה דקה שהיא הדבר הכי מחמם שמצאתי בתיק ומכנס-חצאית קצר ומנוקד, לא יודעת לאן ללכת ואיפה אעביר את הלילה. היה לי רגע שהחנקתי דמעות אבל אז קלטתי שזה לא יעזור לסיטואציה והאמת היא שהמצב באמת לא כל כך נורא, במקרה הכי גרוע עוד כמה שעות יעלה הבוקר ועד אז אני אנסה להעביר אותן בטוב על הרצפה בתחנה המרכזית שגיליתי שהייתה ממש מאחוריי.", "tags": ["פחד", "מחשבות"]}, {"h": "למזלי (או שלא?) ראתה אותי אישה תאילנדית עם חיג׳אב ושאלה אם אני צריכה הסעה, היא התקשרה לאיזה גבר שניסה להבין איפה ההוסטל שלי, הם נורא רצו לעזור (כנראה כי הם נורא רצו לעקוץ אותי בכסף). הם ביקשו קצת יותר מהתקציב שלי וידעתי שזה סכום מופרז אז בהחלטה של רגע, וכנראה לא הכי נאורה שיש, התמקחתי איתם, כאילו שהם לא האפשרות היחידה שלי לישון במיטה היום. בסוף ניצחתי וזה עלה לי רק בחשש שהנהג יחטוף אותי, יגנוב לי את הכליה, ובהתחשב באם היה לו יום טוב או לא ישקול להועיל בטובו לזרוק אותי באיזו אמבטיית קרח שתשמור על האיברים שעוד נותרו בי בחיים.", "tags": ["אנשים", "פחד", "הומור"]}, {"h": "האמת היא שזאת הייתה אחת הנסיעות המפחידות שהיו לי, לראשונה לא הייתי בטוחה איך אסיים את הלילה. נסענו ונסענו ואני בדקתי כל מטר שהנהג הזועף, שעד לפני רגע רבתי איתו ועכשיו חיי מוטלים בכפות ידיו החסודות, נוסע למקום הנכון.", "tags": ["פחד", "דרכים"]}, {"h": "בסופו של דבר הגענו להוסטל, הבעלים הסיני הסתכל עליי במבט ממורמר, כנראה כי החזקתי אותו ער, ואפילו לא טרח לעזור לי עם התיקים. בשקט דידיתי לכיוונו וטיפסתי במדרגות ההרבה יותר מדי צרות. קיבלתי מצעים נקיים ומפתחות לחדר והתחלתי להעלות בפעימות את כל הציוד, הייתי הרבה יותר מדי רצוצה מכדי לריב עם כל המשקל ועם הגרביטציה שלאחרונה לא מחבבת אותי.", "tags": ["אנשים", "הומור"]}, {"h": "כשהגעתי לחדר גיליתי להפתעתי שאני האורחת היחידה בהוסטל, הלכתי להתקלח סוף סוף וחוץ מהמלחמה העקובה מדם שנאלצתי לנהל עם שני יתושי ענק שפלשתי להם לטריטוריה הכל היה ברמת היגיינה ממש סבירה. הצעתי את המיטה הנעימה שקיבלתי והתכרבלתי בשמיכת הפוך, שהרגישה לי כמו, טוב נו, שמיכת פוך שהומלס שהיה אמור לישון ברחוב מקבל בהפתעה מפעילי האיחוד למען זכויות האזרח במדינת עולם שלישי במזרח הרחוק.", "tags": ["הומור"]}, {"h": "תחושת ההודיה שהייתה לי לא תסולא בפז, רגע לפני שעצמתי עיניים חשבתי על כמה אני סומכת על עצמי שאסתדר בכל מצב, כי הנה לפני שעה חשבתי שאאלץ לישון על הציוד שלי בתחנה המרכזית ועכשיו אני שוכבת במיטה נקייה בחדר חשוך ושקט, מקולחת, מסורקת ומפוג׳מת וכל היתושים שהיו פה לפניי מרוחים על הקירות, מביטים בי בתאווה, חושבים ״כזאת תעוזה אני אבקש שתהיה לי בגלגול הבא, אולי עוד אוולד צפרדע״.", "tags": ["מחשבות", "הומור"]}]}];
 (function(){
-  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-  document.documentElement.classList.add('js');
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function plain(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent}
+var byId={};
+STORIES.forEach(function(s){byId[s.id]=s;s.words=0;s.paras.forEach(function(p){s.words+=plain(p.h).split(/\s+/).length});s.min=Math.max(1,Math.round(s.words/190))});
+function art(t){
+  if(t==='sea')return '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice"><rect width="200" height="110" fill="#9fd6e6"/><circle cx="160" cy="26" r="14" fill="#fff3c4"/><path d="M0 62 L30 38 L55 56 L90 28 L125 58 L160 40 L200 60 V110H0Z" fill="#4f8480"/><rect y="62" width="200" height="26" fill="#2aa6b0"/><path d="M0 70q12-6 25 0t25 0 25 0 25 0 25 0 25 0 25 0M0 79q12-6 25 0t25 0 25 0 25 0 25 0 25 0 25 0" stroke="#ffffff88" stroke-width="2" fill="none"/><rect y="88" width="200" height="22" fill="#f1dba8"/><g fill="#f8edcf" stroke="#c4a566" stroke-width="1.5"><circle cx="48" cy="94" r="10"/><circle cx="48" cy="80" r="7.5"/><circle cx="48" cy="69" r="5.5"/></g><path d="M48 71l7 2-7 1z" fill="#ef7b2a"/></svg>';
+  if(t==='sun')return '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice"><rect width="200" height="110" fill="#ffd7a1"/><circle cx="100" cy="62" r="26" fill="#fff3c4"/><rect y="62" width="200" height="48" fill="#46b8c0"/><path d="M0 72q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0M0 84q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="#ffffff88" stroke-width="2" fill="none"/><path d="M72 110 Q92 56 100 50 Q108 56 128 110Z" fill="#3f8a5f"/><g fill="#8a3b2a"><circle cx="96" cy="96" r="2.6"/><rect x="93.6" y="99" width="5" height="9" rx="2"/></g><g fill="#f2b134"><circle cx="105" cy="100" r="1.8"/><rect x="103.4" y="102" width="3.4" height="6" rx="1.5"/></g></svg>';
+  return '<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice"><rect width="200" height="110" fill="#10173a"/><g fill="#fff"><circle cx="20" cy="18" r="1.3"/><circle cx="70" cy="12" r="1"/><circle cx="120" cy="26" r="1.2"/><circle cx="180" cy="40" r="1"/></g><circle cx="165" cy="26" r="11" fill="#ffe2ae"/><circle cx="170" cy="22" r="10" fill="#10173a"/><rect y="86" width="200" height="24" fill="#070b1f"/><path d="M0 98H200" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="14 12"/><rect x="40" y="62" width="64" height="26" rx="6" fill="#27346b"/><rect x="48" y="68" width="14" height="9" fill="#ffe2ae"/><rect x="68" y="68" width="14" height="9" fill="#ffe2ae"/><rect x="88" y="68" width="10" height="9" fill="#ffe2ae"/><path d="M104 80 L190 64 V96Z" fill="#ffc86e" opacity=".35"/></svg>';
+}
+var NIGHT_BUS='<svg class="bus" viewBox="0 0 90 40" aria-hidden="true"><path d="M70 24 L170 8 V40Z" transform="translate(-8 0)" fill="#ffc86e" opacity=".0"/><rect x="2" y="6" width="70" height="26" rx="6" fill="#27346b" stroke="#ffe2ae" stroke-opacity=".5"/><rect x="9" y="12" width="12" height="8" fill="#ffe2ae"/><rect x="26" y="12" width="12" height="8" fill="#ffe2ae"/><rect x="43" y="12" width="12" height="8" fill="#ffe2ae"/><rect x="60" y="12" width="9" height="8" fill="#ffe2ae"/><circle cx="18" cy="33" r="5" fill="#070b1f" stroke="#ffe2ae" stroke-opacity=".5"/><circle cx="56" cy="33" r="5" fill="#070b1f" stroke="#ffe2ae" stroke-opacity=".5"/><path d="M72 22 L90 17 V34 L72 29Z" fill="#ffc86e" opacity=".35"/></svg>';
+var MQG='<g class="wing" style="transform-origin:32px 17px"><ellipse cx="30" cy="10" rx="14" ry="4" transform="rotate(-16 30 10)" fill="#d6e6ff" fill-opacity=".55" stroke="#8fa6cc" stroke-width=".6"/><ellipse cx="27" cy="8" rx="13" ry="3.6" transform="rotate(-32 27 8)" fill="#d6e6ff" fill-opacity=".45" stroke="#8fa6cc" stroke-width=".6"/><path d="M18 11 L41 8 M16 11 L36 3" stroke="#8fa6cc" stroke-width=".4"/></g><g stroke="#1c2027" stroke-width=".9" fill="none" stroke-linecap="round"><path d="M31 24 L26 31 L22 38"/><path d="M33 24 L33 33 L31 39"/><path d="M35 24 L40 31 L44 37"/><path d="M30 23 L22 28 L14 33"/><path d="M36 23 L46 27 L52 33"/></g><g transform="rotate(10 20 22)"><ellipse cx="17" cy="22" rx="14" ry="4.2" fill="#3a3f4a"/><path d="M9 18.2 V25.8 M14 17.9 V26.1 M19 17.9 V26.1 M24 18.2 V25.8" stroke="#e4e7ee" stroke-width="1.1"/></g><ellipse cx="34" cy="20" rx="6.5" ry="5" fill="#4a505e"/><circle cx="42" cy="20" r="3.4" fill="#2f343e"/><circle cx="43.4" cy="19" r="1.4" fill="#a14646"/><path d="M44 17 L50 11 M45 18 L52 14" stroke="#1c2027" stroke-width=".7" fill="none"/><path d="M45.5 21 L58 26" stroke="#14171c" stroke-width="1.3" stroke-linecap="round"/>';
+var MOSQ='<svg class="mq" viewBox="0 0 60 40" aria-hidden="true">'+MQG+'</svg>';
+var FROGSCENE='<svg class="fscene" viewBox="0 0 230 74" aria-hidden="true"><path class="tongue" d="M162 52 H62" stroke="#ef5b82" stroke-width="5" stroke-linecap="round" fill="none"/><g class="mq2"><g class="mq3"><g class="mq4"><g transform="translate(24 32) scale(.85)">'+MQG+'</g></g></g></g><g class="frogb"><ellipse cx="212" cy="62" rx="13" ry="8" fill="#4f9a5b"/><ellipse cx="190" cy="52" rx="29" ry="16" fill="#5fae6a"/><ellipse cx="172" cy="66" rx="9" ry="4.5" fill="#4f9a5b"/><circle cx="168" cy="36" r="8.5" fill="#5fae6a"/><circle cx="195" cy="35" r="8.5" fill="#5fae6a"/><circle cx="167" cy="35" r="4.6" fill="#f3fff0"/><circle cx="194" cy="34" r="4.6" fill="#f3fff0"/><circle cx="165.4" cy="35" r="2.2" fill="#1d2433"/><circle cx="192.4" cy="34" r="2.2" fill="#1d2433"/><path d="M162 55 Q177 62 194 56" stroke="#2e6b3a" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>';
+var LEAF='<svg class="leaf LL" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 190)"><ellipse rx="14" ry="90" cy="-90" transform="rotate(-62)"/><ellipse rx="14" ry="95" cy="-95" transform="rotate(-32)"/><ellipse rx="14" ry="100" cy="-100"/><ellipse rx="14" ry="95" cy="-95" transform="rotate(32)"/><ellipse rx="14" ry="90" cy="-90" transform="rotate(62)"/></g></svg>';
+var WAVES='<svg class="waves" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q75 4 150 24 T300 24 T450 24 T600 24 T750 24 T900 24 T1050 24 T1200 24 V46H0Z" fill="#2aa6b0" opacity=".28"/><path d="M0 32 Q75 14 150 32 T300 32 T450 32 T600 32 T750 32 T900 32 T1050 32 T1200 32 V46H0Z" fill="#2aa6b0" opacity=".4"/></svg>';
+var SNOWMAN='<svg viewBox="0 0 100 130" aria-hidden="true"><g fill="#fffaf0" stroke="#b99a5b" stroke-width="3"><circle cx="50" cy="100" r="27"/><circle cx="50" cy="64" r="20"/><circle cx="50" cy="35" r="14"/></g><g stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"><path d="M31 62 L10 48 M69 62 L90 50"/></g><circle cx="45" cy="32" r="1.8" fill="#2a2620"/><circle cx="55" cy="32" r="1.8" fill="#2a2620"/><path d="M50 37 L62 40 L50 42Z" fill="#ef7b2a"/></svg>';
+var CUP='<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M6 6 H34 L29 46 H11Z" fill="#ffffff66" stroke="#b99a5b" stroke-width="2.5"/></svg>';
 
-  /* reading time per entry */
-  $$('.entry').forEach(function(sec){
-    var w=($('.t',sec).textContent.trim().split(/\s+/)).length, m=Math.max(1,Math.round(w/190));
-    $$('.rt[data-for="'+sec.id+'"]').forEach(function(el){el.textContent=m+' דק׳ קריאה'});
+function person(x,y,s,c,arms){var h=7*s;return '<g fill="'+c+'" stroke="'+c+'" stroke-linecap="round"><circle cx="'+x+'" cy="'+(y-46*s)+'" r="'+h+'" stroke="none"/><rect x="'+(x-6*s)+'" y="'+(y-38*s)+'" width="'+(12*s)+'" height="'+(22*s)+'" rx="'+(5*s)+'" stroke="none"/><path d="M'+(x-3*s)+' '+(y-17*s)+' L'+(x-4*s)+' '+y+' M'+(x+3*s)+' '+(y-17*s)+' L'+(x+4*s)+' '+y+'" stroke-width="'+(3.2*s)+'" fill="none"/>'+(arms||'')+'</g>'}
+var BEACH='<svg class="beach" viewBox="0 0 1200 210" aria-hidden="true"><rect width="1200" height="60" fill="#46b8c0"/><path d="M0 18q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#ffffff99" stroke-width="3" fill="none"/><path d="M0 60 q30 14 60 0 t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 V90 H0Z" fill="#e6cf9c"/><rect y="84" width="1200" height="126" fill="#f1dba8"/>'
+ +person(190,170,1.15,'#8a3b2a','<path d="M'+(190+6*1.15)+' '+(170-34*1.15)+' L'+(212)+' '+(170-24)+'" stroke-width="3.5" fill="none"/>')+person(222,170,.55,'#f2b134','<path d="M219 148 L206 143" stroke-width="2" fill="none"/>')
+ +person(560,196,1.2,'#1f5f6b','<path d="M566 154 L600 120" stroke-width="3.5" fill="none"/>')+person(640,112,.55,'#e4572e','<path d="M643 90 L656 82" stroke-width="2" fill="none"/>')
+ +'<path d="M860 170 V106" stroke="#6b4a2a" stroke-width="3"/><path d="M810 110 Q860 62 910 110Z" fill="#ef6a3a"/><path d="M835 110 Q860 70 860 110M885 110 Q860 70 860 110" stroke="#fffaf0" stroke-width="2" fill="none"/>'
+ +person(830,185,1.1,'#6b4a8f')+person(890,185,1.1,'#2c7a52')+person(860,190,.5,'#f2b134')
+ +person(1040,175,1.2,'#8a3b2a')+'<circle cx="1040" cy="107" r="5" fill="#e4572e"/><rect x="1035" y="112" width="10" height="13" rx="4" fill="#e4572e"/>'
+ +'</svg>';
+var CSK='<svg class="cs CC" viewBox="0 0 44 40" aria-hidden="true"><path d="M2 40V14h6v-4h5v4h4V6h10v8h4v-4h5v4h6v26z"/><path d="M19 40v-9a3 3 0 0 1 6 0v9z"/></svg>';
+function decorHTML(th){
+  if(th==='night')return '<div class="decor"><div class="stars"></div><div class="beam"></div><div class="beam b2"></div><svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 14 A38 38 0 1 0 62 86 A30 30 0 1 1 62 14Z" fill="#ffe2ae"/></svg></div>'+MOSQ;
+  if(th==='sun')return '<div class="decor"><div class="sunhead"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice"><circle cx="600" cy="330" r="150" fill="#fff3c4" opacity=".35"/><circle cx="600" cy="330" r="100" fill="#fff0b0"/><rect y="330" width="1200" height="230" fill="#46b8c0" opacity=".6"/><path d="M0 362q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0M0 396q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#ffffff88" stroke-width="3" fill="none"/><path d="M450 560 Q530 380 600 350 Q670 380 750 560Z" fill="#3f8a5f"/><path d="M520 560 Q570 430 600 410 Q630 430 680 560Z" fill="#2d6e49" opacity=".7"/></svg></div><div class="rays"></div><div class="seaS L"></div><div class="seaS R"></div><svg class="boat" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 18 H32 L27 24 H7Z" fill="#8a3b2a"/><path d="M17 3 V17 M17 4 L28 16 H17Z" stroke="#fffaf0" stroke-width="1.4" fill="#fffaf0"/></svg><svg class="gull" style="top:110px;left:0" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 8 Q7 -2 13 7 Q19 -2 25 8"/></svg><svg class="gull g2" style="left:0" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 8 Q7 -2 13 7 Q19 -2 25 8"/></svg></div>';
+  return '<div class="decor"><div class="sunglow"></div><div class="kdeco"><svg viewBox="0 0 1200 560" preserveAspectRatio="none"><rect width="1200" height="230" fill="#8fd0e4"/><path d="M0 330 L0 190 L130 110 L230 170 L360 70 L500 180 L620 120 L760 190 L880 90 L1020 170 L1200 120 L1200 330Z" fill="#6e9c97"/><path d="M0 330 L0 260 L170 190 L300 255 L450 180 L610 265 L760 200 L930 270 L1080 210 L1200 255 L1200 330Z" fill="#3f6f6a"/><rect y="320" width="1200" height="120" fill="#2aa6b0"/><path d="M0 350q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0M0 380q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" stroke="#ffffff77" stroke-width="3" fill="none"/><rect y="440" width="1200" height="120" fill="#f1dba8"/></svg></div><div class="prints"></div>'+CSK.replace('CC','c1')+CSK.replace('CC','c2')+'</div>';
+}
+function bookHTML(s){
+  return '<a class="book b-'+s.theme+'" href="#'+s.id+'"><div class="art">'+art(s.theme)+'</div><div><div class="bk-place">'+s.place+'</div><div class="bk-date"><bdi>'+s.date.toUpperCase()+'</bdi></div></div><p class="bk-title">'+esc(s.title)+'</p><div class="bk-meta">כ-'+s.min+' דק׳ קריאה</div></a>';
+}
+function buildHome(){
+  $('#shelfg').innerHTML=STORIES.map(function(s){return '<div class="cell">'+bookHTML(s)+'</div>'}).join('');
+  function xy(lat,lon){return [Math.round((lon-98.5)*200),Math.round((11-lat)*160)]}
+  var pts={chumphon:xy(10.49,99.18),kophangan:xy(9.75,100.03),krabi:xy(8.09,98.91)};
+  var grid='';
+  [10,9,8].forEach(function(l){var y=(11-l)*160;grid+='<line x1="0" x2="400" y1="'+y+'" y2="'+y+'"/><text x="8" y="'+(y-6)+'">'+l+'°N</text>'});
+  [99,100].forEach(function(lon){var x=(lon-98.5)*200;grid+='<line y1="0" y2="640" x1="'+x+'" x2="'+x+'"/><text x="'+(x+6)+'" y="630">'+lon+'°E</text>'});
+  var svg='<svg viewBox="0 0 400 640" role="img" aria-label="מפת הסיפורים"><g class="grid">'+grid+'</g>';
+  Object.keys(pts).forEach(function(id){var s=byId[id],p=pts[id],left=id!=='krabi';
+    svg+='<a href="#'+id+'" aria-label="'+s.place+'"><circle class="h" cx="'+p[0]+'" cy="'+p[1]+'" r="20"/><circle class="o" cx="'+p[0]+'" cy="'+p[1]+'" r="9"/><text class="l" x="'+(p[0]+(left?-18:18))+'" y="'+(p[1]+(left?-1:5))+'" text-anchor="'+(left?'end':'start')+'">'+s.place+'</text><text class="d" x="'+(p[0]+(left?-18:18))+'" y="'+(p[1]+(left?12:19))+'" text-anchor="'+(left?'end':'start')+'">'+s.date+'</text></a>'});
+  $('#map').innerHTML=svg+'</svg>';
+}
+function openStory(id){
+  var s=byId[id], R=$('#reader');
+  document.body.className='is-reader t-'+s.theme; $('#home').hidden=true; R.hidden=false; R.className='reader rd-'+s.theme;
+  var head='<header class="rh"><div class="col" style="max-width:62rem"><div class="place">'+s.place+'</div><div class="dline"><bdi>'+s.date.toUpperCase()+'</bdi></div><h1>'+esc(s.title)+'</h1><p class="meta">כ-'+s.min+' דק׳ קריאה</p></div></header>';
+  var flow='<div class="col flow" id="flow">'+s.paras.map(function(p){return '<p>'+p.h+'</p>'}).join('')+'</div>';
+  var cards='<div class="col" style="max-width:62rem" id="cardsw" hidden><div class="cards">'+s.paras.map(function(p,i){return '<article class="card"><span class="no">קטע '+(i+1)+'</span><div class="tx" tabindex="0" role="button" aria-expanded="false">'+p.h+'</div><button class="more" type="button">קראו עוד ↓</button></article>'}).join('')+'</div></div>';
+  var vt='<div class="col vt"><div class="seg" role="group" aria-label="אופן קריאה"><button type="button" id="v1" aria-pressed="true">קריאה רציפה</button><button type="button" id="v2" aria-pressed="false">פירוק לפסקאות</button></div></div>';
+  var others=STORIES.filter(function(x){return x.id!==s.id});
+  var next='<div class="nextb"><h2>עוד ספרים על המדף</h2><div class="mini">'+others.map(function(o){return '<div class="cell">'+bookHTML(o)+'</div>'}).join('')+'</div></div>';
+  var road=s.theme==='night'?'<div class="road" aria-hidden="true">'+NIGHT_BUS+'</div>':'';
+  var endfig=s.theme==='night'?'<div class="col endfig"><div class="frogscene" id="fs" title="לחצו כדי לראות שוב">'+FROGSCENE+'</div></div>':s.theme==='sea'?'<div class="col endfig" style="gap:6px;align-items:flex-end">'+SNOWMAN+'<span style="width:22px">'+CUP+'</span></div>':'<div class="col endfig" style="display:block">'+BEACH+'</div>';
+  R.innerHTML=decorHTML(s.theme)+head+road+vt+flow+endfig+cards+next;
+  $$('#cardsw .card').forEach(function(c){
+    var tx=$('.tx',c),mb=$('.more',c);
+    function tog(){var o=!c.classList.contains('open');c.classList.toggle('open',o);tx.setAttribute('aria-expanded',o);mb.textContent=o?'סגרו ↑':'קראו עוד ↓'}
+    tx.addEventListener('click',tog);mb.addEventListener('click',tog);
+    tx.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
   });
-
-  /* focus the paragraph near the middle of the screen */
-  if('IntersectionObserver' in window){
-    var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
-    $$('.t p').forEach(function(p){po.observe(p)});
-    /* active stop in the nav */
-    var links={}; $$('.stops a').forEach(function(a){links[a.dataset.s]=a});
-    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===e.target.dataset.s)})}})},{rootMargin:'-45% 0px -50% 0px'});
-    $$('.entry').forEach(function(s){so.observe(s)});
-  } else { document.documentElement.classList.remove('js'); }
-
-  /* fireflies in the jungle */
-  var jg=$('#kophangan');
-  for(var i=0;i<16;i++){var f=document.createElement('span');f.className='fly';f.setAttribute('aria-hidden','true');
-    f.style.left=(8+Math.random()*84)+'%';f.style.top=(8+Math.random()*84)+'%';f.style.animationDelay=(-Math.random()*9)+'s';f.style.animationDuration=(6+Math.random()*7)+'s';jg.appendChild(f)}
-
-  /* trail + dot follow the scroll through the jungle entry */
-  var trail=$('.trail'), fg=$('.trail .fg'), dot=$('.trail i'), len=fg.getTotalLength();
-  fg.style.strokeDasharray=len; fg.style.strokeDashoffset=len;
-  function trailUpdate(){
-    var r=trail.getBoundingClientRect(), vh=innerHeight;
-    var p=Math.min(1,Math.max(0,(vh*0.55-r.top)/r.height));
-    fg.style.strokeDashoffset=len*(1-p);
-    var pt=fg.getPointAtLength(len*p);
-    dot.style.left=(pt.x/40*100)+'%'; dot.style.top=(pt.y/1000*100)+'%';
-  }
-
-  /* progress bar + mountain parallax */
-  var bar=$('#bar'), mtn=$('#mtn'), scene=$('#scene');
-  function onScroll(){
-    var h=document.documentElement.scrollHeight-innerHeight;
-    bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
-    trailUpdate();
-    if(!rm){var r=scene.getBoundingClientRect(); var q=(r.top+r.height/2)/innerHeight-.5; mtn.style.transform='translateX('+(q*-60)+'px)'}
-  }
-  var tick=false;
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})}},{passive:true});
-  addEventListener('resize',onScroll); onScroll();
-
-  /* sandcastles that never quite work */
-  var sand=$('#sand'), cnt=$('#cnt'), fallen=0;
-  var castle='<svg viewBox="0 0 44 40"><path d="M2 40V14h6v-4h5v4h4V6h10v8h4v-4h5v4h6v26z" fill="#e9c97f" stroke="#b98f3c" stroke-width="1.6"/><path d="M19 40v-9a3 3 0 0 1 6 0v9z" fill="#b98f3c"/></svg>';
-  sand.addEventListener('click',function(e){
-    var r=scene.getBoundingClientRect(), x=e.clientX-r.left;
-    var c=document.createElement('div'); c.className='castle'; c.innerHTML=castle;
-    c.style.left=x+'px'; scene.appendChild(c);
-    setTimeout(function(){c.classList.add('fall')},700);
-    setTimeout(function(){c.remove();fallen++;cnt.textContent='ארמונות שקרסו: '+fallen},1850);
-  });
+  var cardsMode=false;
+  if(s.theme==='night'){var fs=$('#fs');var play=function(){fs.classList.remove('go');void fs.getBoundingClientRect();fs.classList.add('go');var m=$('.mq');if(m)m.style.display='none'};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play();io.disconnect()}})},{threshold:.9});io.observe(fs)}
+    fs.addEventListener('click',play)}
+  function setMode(c){cardsMode=c;$('#flow').hidden=c;$('#cardsw').hidden=!c;$('.endfig',$('#reader')).hidden=c;$('#v1').setAttribute('aria-pressed',String(!c));$('#v2').setAttribute('aria-pressed',String(c))}
+  $('#v1').addEventListener('click',function(){setMode(false)});$('#v2').addEventListener('click',function(){setMode(true)});
+  window.scrollTo(0,0);
+}
+var homeY=0;
+function route(){
+  var id=location.hash.slice(1);
+  if(byId[id]){ if($('#reader').hidden)homeY=scrollY; openStory(id) }
+  else { document.body.className='is-home'; $('#reader').hidden=true; $('#reader').innerHTML=''; $('#home').hidden=false; window.scrollTo(0,homeY) }
+}
+addEventListener('hashchange',route);
+buildHome(); route();
 })();
 </script>
 </body>
